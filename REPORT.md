@@ -51,11 +51,12 @@ AINA_Portfolio/
 ## Design decisions
 - **Direction:** original design, inspired by a bright, airy "animated developer portfolio" reel. It is intentionally the opposite of Miah's dark site with the glowing doors: light, soft, a dotted grid and pastel glows.
 - **Palette (light):**
-  - background #FAF8FF, surface #FFFFFF, ink #17131F, muted text #5B5568
-  - signature gradient **#7C3AED → #DB2777 → #EA580C** (lilac → rose → coral)
+  - background #F7F9FF, surface #FFFFFF, ink #0F172A, muted text #475569
+  - signature gradient **#4F46E5 → #2563EB → #0284C7** (indigo → blue → sky)
 - **Palette (dark):**
-  - background #0F0C16, surface #1B1726, ink #F4F0FB, muted #B3AAC4
-  - lighter gradient #A78BFA → #F472B6 → #FB923C
+  - background #0B1020, surface #141B2E, ink #EEF2FB, muted #A7B2C8
+  - lighter gradient #818CF8 → #60A5FA → #38BDF8
+- All text and accent colours meet WCAG AA contrast in both themes. Change the palette in the `:root` and `[data-theme="dark"]` blocks at the top of `css/style.css` (`--accent`, `--accent-2`, `--accent-3`).
 - **Fonts:** **Sora** for headings (geometric, friendly) and **DM Sans** for body text.
 - **Motion:** one easing curve (`cubic-bezier(.22,1,.36,1)`) everywhere.
   - Badge physics is a damped spring pendulum: stiffness 38, damping 2.4, max ±38°. The pivot sits at the top of the strap, and the idle target is a ±2.2° sine wave.

@@ -58,7 +58,7 @@
     try { localStorage.setItem("aina-theme", t); } catch (e) {}
     toggle.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
     var meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "dark" ? "#0f0c16" : "#faf8ff");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#0b1020" : "#f7f9ff");
   }
   setTheme(root.getAttribute("data-theme") || "light");
   toggle.addEventListener("click", function () {
@@ -137,7 +137,7 @@
   }
   if ($("[data-marquee]")) { // home page
     var chips = (S.marquee || []).map(function (n) {
-      return '<span class="chip"><span class="chip__mark" style="background:' + (markColors[n] || "#7c3aed") + '" aria-hidden="true">' + esc(abbr(n)) + "</span>" + esc(n) + "</span>";
+      return '<span class="chip"><span class="chip__mark" style="background:' + (markColors[n] || "#2563eb") + '" aria-hidden="true">' + esc(abbr(n)) + "</span>" + esc(n) + "</span>";
     }).join("");
     var track = $("[data-marquee]");
     track.innerHTML = '<div style="display:flex;gap:14px">' + chips + '</div><div style="display:flex;gap:14px" aria-hidden="true">' + chips + "</div>";
