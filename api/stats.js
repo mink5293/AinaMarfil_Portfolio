@@ -12,7 +12,8 @@
    no IP addresses, cookies or other visitor data.
    ========================================================= */
 
-const KEYS = { visits: "portfolio:visits", likes: "portfolio:likes" };
+// prefixed with the site name, so this database can be shared with another site without mixing counts
+const KEYS = { visits: "ainamarfil:visits", likes: "ainamarfil:likes" };
 
 // find an env var by name, or by name with a custom prefix (e.g. STORAGE_KV_REST_API_URL)
 function env(names) {
