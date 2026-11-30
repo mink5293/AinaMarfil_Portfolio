@@ -464,6 +464,58 @@
     });
   }
 
+  /* ---------- visit counter + like (footer, every page) ---------- */
+  // the counts live in the site's Vercel storage behind /api/stats; the row stays hidden if that can't be reached
+  var statsEl = $("[data-stats]");
+  if (statsEl && /^https?:$/.test(location.protocol)) {
+    var visitsEl = $("[data-visits]", statsEl), likesEl = $("[data-likes]", statsEl);
+    var likeBtn = $("[data-like]", statsEl), likeText = $("[data-like-text]", statsEl);
+    var recall = function (store, key) { try { return window[store].getItem(key); } catch (e) { return null; } };
+    var remember = function (store, key, value) {
+      try { if (value == null) window[store].removeItem(key); else window[store].setItem(key, value); } catch (e) {}
+    };
+    var liked = recall("localStorage", "aina-liked") === "1";
+    var showLiked = function () {
+      likeBtn.setAttribute("aria-pressed", String(liked));
+      likeText.textContent = liked ? "Liked" : "Like";
+    };
+    var showStats = function (d) {
+      visitsEl.textContent = Number(d.visits || 0).toLocaleString();
+      likesEl.textContent = Number(d.likes || 0).toLocaleString();
+      showLiked();
+      statsEl.hidden = false;
+    };
+    var callStats = function (action) {
+      return fetch("/api/stats" + (action ? "?action=" + action : ""), { method: action ? "POST" : "GET" })
+        .then(function (r) { if (!r.ok) throw new Error("stats " + r.status); return r.json(); });
+    };
+
+    // one visit per browser session; moving between pages only reads the numbers
+    var newVisit = !recall("sessionStorage", "aina-visit-counted");
+    callStats(newVisit ? "visit" : "").then(function (d) {
+      if (newVisit) remember("sessionStorage", "aina-visit-counted", "1");
+      showStats(d);
+    }).catch(function () { /* storage not connected yet: keep the row hidden */ });
+
+    // one like per browser (remembered locally); pressing again takes it back.
+    // The button updates instantly, then settles on the server's numbers (or reverts if the call fails).
+    var likeBusy = false;
+    likeBtn.addEventListener("click", function () {
+      if (likeBusy) return;
+      likeBusy = true; likeBtn.setAttribute("aria-busy", "true");
+      var next = !liked, before = likesEl.textContent;
+      liked = next; showLiked();
+      likesEl.textContent = Math.max(0, (parseInt(before.replace(/\D/g, ""), 10) || 0) + (next ? 1 : -1)).toLocaleString();
+      if (next) { likeBtn.classList.remove("is-pop"); void likeBtn.offsetWidth; likeBtn.classList.add("is-pop"); }
+      callStats(next ? "like" : "unlike").then(function (d) {
+        remember("localStorage", "aina-liked", next ? "1" : null);
+        showStats(d);
+      }).catch(function () {
+        liked = !next; showLiked(); likesEl.textContent = before;
+      }).then(function () { likeBusy = false; likeBtn.removeAttribute("aria-busy"); });
+    });
+  }
+
   /* ---------- reveal on scroll ---------- */
   var reveals = $$(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {

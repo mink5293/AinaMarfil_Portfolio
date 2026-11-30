@@ -1,0 +1,73 @@
+/* =========================================================
+   Visit counter + likes for the footer (Vercel serverless function).
+
+   GET  /api/stats                 -> { visits, likes }
+   POST /api/stats?action=visit    -> counts one visit (pages send this once per browser session)
+   POST /api/stats?action=like     -> adds one like
+   POST /api/stats?action=unlike   -> takes one like back
+
+   Storage: Upstash Redis, connected to the project in Vercel (Storage -> Upstash for Redis).
+   Connecting it adds the KV_REST_API_URL / KV_REST_API_TOKEN environment variables, which this
+   reads (UPSTASH_REDIS_REST_* and prefixed names work too). Only two numbers are stored:
+   no IP addresses, cookies or other visitor data.
+   ========================================================= */
+
+const KEYS = { visits: "portfolio:visits", likes: "portfolio:likes" };
+
+// find an env var by name, or by name with a custom prefix (e.g. STORAGE_KV_REST_API_URL)
+function env(names) {
+  for (const n of names) if (process.env[n]) return process.env[n];
+  const key = Object.keys(process.env).find((k) => names.some((n) => k.endsWith("_" + n)));
+  return key ? process.env[key] : "";
+}
+const REDIS_URL = env(["KV_REST_API_URL", "UPSTASH_REDIS_REST_URL"]).replace(/\/+$/, "");
+const REDIS_TOKEN = env(["KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN"]);
+
+// run several Redis commands in one request through Upstash's REST pipeline
+async function redis(commands) {
+  const r = await fetch(REDIS_URL + "/pipeline", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + REDIS_TOKEN, "Content-Type": "application/json" },
+    body: JSON.stringify(commands),
+  });
+  if (!r.ok) throw new Error("Redis HTTP " + r.status);
+  return (await r.json()).map((x) => {
+    if (x.error) throw new Error(x.error);
+    return x.result;
+  });
+}
+
+const ACTIONS = {
+  visit: [["INCR", KEYS.visits]],
+  like: [["INCR", KEYS.likes]],
+  unlike: [["DECR", KEYS.likes]],
+};
+
+module.exports = async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  const send = (status, body) => {
+    res.statusCode = status;
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    res.end(JSON.stringify(body));
+  };
+
+  const action = new URL(req.url, "http://localhost").searchParams.get("action") || "";
+  if (req.method === "GET" && action) return send(405, { error: "Use POST to change the counts." });
+  if (req.method === "POST" && !ACTIONS[action]) return send(400, { error: "Unknown action." });
+  if (req.method !== "GET" && req.method !== "POST") return send(405, { error: "Method not allowed." });
+  if (!REDIS_URL || !REDIS_TOKEN) return send(503, { error: "Storage is not connected yet." });
+
+  try {
+    const out = await redis([...(ACTIONS[action] || []), ["GET", KEYS.visits], ["GET", KEYS.likes]]);
+    const visits = Number(out[out.length - 2]) || 0;
+    let likes = Number(out[out.length - 1]) || 0;
+    if (likes < 0) { // never show a negative like count
+      await redis([["SET", KEYS.likes, "0"]]);
+      likes = 0;
+    }
+    return send(200, { visits, likes });
+  } catch (err) {
+    console.error("stats:", err.message);
+    return send(502, { error: "Could not reach storage." });
+  }
+};

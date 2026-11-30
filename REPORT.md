@@ -20,6 +20,7 @@ AINA_Portfolio/
 ├── awards.html           Awards, certificates (lightbox) and seminars
 ├── contact.html          Contact card with email and copy button
 ├── vercel.json           clean URLs on Vercel (/about instead of /about.html)
+├── api/stats.js          visit counter + likes (Vercel function, Upstash Redis storage)
 ├── css/style.css         every style, light and dark theme tokens at the top
 ├── js/main.js            renders the content, plus filters, modal, lightbox, timeline, theme
 ├── js/badge.js           the hanging ID badge physics (sway and drag-to-swing)
@@ -33,6 +34,9 @@ AINA_Portfolio/
 
 ## What was built
 - **Multi-page site:** Home, About, Skills, Projects, Journey, Awards and Contact are separate pages that share one header, footer, stylesheet and script. Each page has its own title and link-preview text, and `main.js` only builds the parts that exist on the current page. Home previews every page: an about snippet with the quick facts, the six skill areas (top three skills each), the three award-winning projects, the latest three milestones and a contact band, each with a link to the full page. Each case study has its own address (e.g. `/projects#soilio`), so the home cards open it directly and it can be shared.
+- **Visit counter + likes (footer, every page):** "👁 N visits" and a ♥ Like button. One visit is counted per browser session; each browser can like once and press again to take it back (remembered in that browser). Counts live in Upstash Redis connected to the Vercel project; `api/stats.js` stores only the two numbers (no IPs, cookies or visitor data). The row stays hidden until storage is connected.
+- **Private visit log:** Vercel Web Analytics (cookie-free) via `/_vercel/insights/script.js` on every page; turn it on in Vercel → project → Analytics, and the page views, countries and devices appear there for the owner only.
+- **Big screens:** above 1600px, 2100px and 2600px the content column widens (1320 → 1440 → 1600px) and the text grows a little; the hero is sized by its content and the tools strip sits in the content column, so very wide or zoomed-out windows don't get empty bands.
 - **Sticky nav:** an "AM" gradient chip with her name and school (links Home), page links with the current page highlighted, and a light/dark toggle that remembers the choice across pages. It follows the device setting on the first visit. On phones and tablets (900px and narrower) the page links fold into a ☰ menu button that opens a dropdown; it closes on Esc, on a tap outside, or when you pick a page.
 - **Hero:** an "Open to internships" pill with a live dot, "Hi, I'm" with **Aina Dayne** in the gradient, her headline, an intro, two buttons and her contact icons.
 - **Signature: a hanging ID badge.** It has a lanyard strap and clip, plus a card with a gradient header, her photo, name, role, a details grid (Focus, Location, Leads, Status "Open to work"), a barcode and an ID. It sways gently on its own. You can **drag it to swing** with mouse or touch, and it springs back. The left and right arrow keys nudge it when it's focused.
