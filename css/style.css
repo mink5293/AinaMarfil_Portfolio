@@ -182,7 +182,7 @@ svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-wi
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
   text-decoration: none; font-weight: 500; font-size: 0.95rem; color: var(--muted); transition: color 0.2s, background-color 0.2s;
 }
-.nav__links a:hover, .nav__links a.is-active { color: var(--ink); background: var(--surface); box-shadow: var(--shadow-sm); }
+.nav__links a:hover, .nav__links a[aria-current="page"] { color: var(--ink); background: var(--surface); box-shadow: var(--shadow-sm); }
 .theme-toggle {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
   border: 1px solid var(--line-2); background: var(--surface); cursor: pointer; transition: transform 0.3s var(--ease);
@@ -309,6 +309,8 @@ svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-wi
 
 /* ---------- sections ---------- */
 .section { padding: 96px 0; }
+/* each sub-page opens with its section, so less space is needed under the top bar */
+main > .section:first-child { padding-top: 56px; }
 .section__head { max-width: 720px; margin-bottom: 44px; }
 .section__head--center { margin-inline: auto; text-align: center; }
 .section__title { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 700; }
@@ -340,8 +342,8 @@ svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-wi
 }
 .skill__icon svg { width: 24px; height: 24px; }
 .skill--big .skill__icon { background: var(--grad); color: #fff; border: 0; }
-.skill h3 { font-size: 1.2rem; }
-.skill--big h3 { font-size: 1.5rem; }
+.skill h2 { font-size: 1.2rem; }
+.skill--big h2 { font-size: 1.5rem; }
 .skill__blurb { margin-top: 6px; color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .tag {
@@ -525,7 +527,7 @@ svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-wi
 /* ---------- awards ---------- */
 .cert-group { margin-bottom: 40px; }
 .cert-group__head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-.cert-group__head h3 { font-size: 1.3rem; }
+.cert-group__head h2 { font-size: 1.3rem; }
 .cert-group__head p { color: var(--muted); }
 .cert-row {
   display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); gap: 18px;
@@ -618,7 +620,7 @@ svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-wi
   }
   .nav.is-open .nav__links { display: flex; animation: menu-in 0.2s var(--ease); }
   .nav__links a { display: flex; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 1rem; }
-  .nav__links a:hover, .nav__links a.is-active { box-shadow: none; background: var(--surface-2); }
+  .nav__links a:hover, .nav__links a[aria-current="page"] { box-shadow: none; background: var(--surface-2); }
   .hero { grid-template-columns: 1fr; gap: 8px; padding-top: 24px; min-height: auto; }
   .hero__badge { margin-top: 8px; }
   .lanyard__strap { height: 64px; border-radius: 6px; }
@@ -634,6 +636,7 @@ svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-wi
   .tl__card, .tl:nth-child(even) .tl__card { grid-column: 1; }
   .tl__dot { left: 0; transform: none; }
   .section { padding: 72px 0; }
+  main > .section:first-child { padding-top: 40px; }
 }
 
 @media (max-width: 560px) {

@@ -9,7 +9,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Aina Dayne Marfil · Project Manager & Web Developer" />
   <meta property="og:description" content="Transforming ideas into practical technology solutions through project management, software development, and continuous innovation." />
-  <meta property="og:image" content="assets/img/me/aina-og.jpg" />
+  <meta property="og:image" content="https://ainamarfil.vercel.app/assets/img/me/aina-og.jpg" />
+  <meta property="og:url" content="https://ainamarfil.vercel.app/" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='.55' stop-color='%23EC4899'/%3E%3Cstop offset='1' stop-color='%23F97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'%3EAM%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,7 +41,7 @@
   <!-- ============ NAV ============ -->
   <header class="nav" id="top">
     <div class="nav__inner container">
-      <a class="brand" href="#home" aria-label="Aina Dayne Marfil, back to top">
+      <a class="brand" href="index.html" aria-label="Aina Dayne Marfil, home">
         <span class="brand__chip" aria-hidden="true">AM</span>
         <span class="brand__text">
           <strong>Aina Dayne Marfil</strong>
@@ -49,19 +50,19 @@
       </a>
       <nav aria-label="Primary">
         <ul class="nav__links" id="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#journey">Journey</a></li>
-          <li><a href="#awards">Awards</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="journey.html">Journey</a></li>
+          <li><a href="awards.html">Awards</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode" data-theme-toggle>
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
       </button>
-      <!-- section menu for phones and tablets (hidden on wide screens, where the links show inline) -->
+      <!-- page menu for phones and tablets (hidden on wide screens, where the links show inline) -->
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" data-menu-toggle>
         <svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -81,10 +82,10 @@
         <p class="hero__roles reveal" data-intro-headline></p>
         <p class="hero__lead reveal" data-intro></p>
         <div class="hero__ctas reveal">
-          <a class="btn btn--solid" href="#projects">View Projects
+          <a class="btn btn--solid" href="projects.html">View Projects
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--ghost" href="#contact">Contact Me</a>
+          <a class="btn btn--ghost" href="contact.html">Contact Me</a>
         </div>
         <ul class="socials reveal" data-socials aria-label="Contact links"></ul>
       </div>
@@ -121,121 +122,14 @@
     <div class="marquee" aria-label="Tools and languages">
       <div class="marquee__track" data-marquee></div>
     </div>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section container" id="about" aria-labelledby="about-title">
-      <div class="about">
-        <div class="about__head reveal">
-          <p class="eyebrow">About me</p>
-          <h2 class="section__title" id="about-title">I keep projects <span class="grad-text">on track</span>, and make sure they work.</h2>
-        </div>
-        <div class="about__body reveal" data-about></div>
-        <ul class="facts reveal" data-facts></ul>
-      </div>
-    </section>
-
-    <!-- ============ SKILLS ============ -->
-    <section class="section container" id="skills" aria-labelledby="skills-title">
-      <div class="section__head reveal">
-        <p class="eyebrow">What I do</p>
-        <h2 class="section__title" id="skills-title">Skills &amp; strengths</h2>
-        <p class="section__sub">Project management and quality assurance first, backed by hands-on development, data and design.</p>
-      </div>
-      <div class="bento" data-skills></div>
-    </section>
-
-    <!-- ============ PROJECTS ============ -->
-    <section class="section container" id="projects" aria-labelledby="projects-title">
-      <div class="section__head reveal">
-        <p class="eyebrow">Selected work</p>
-        <h2 class="section__title" id="projects-title">Projects I've led &amp; built</h2>
-        <p class="section__sub">Eight academic systems across web, mobile, AI and IoT. Open any card for the full case study.</p>
-      </div>
-      <div class="filters reveal" role="group" aria-label="Filter projects" data-filters></div>
-      <div class="projects" data-projects aria-live="polite"></div>
-    </section>
-
-    <!-- ============ JOURNEY ============ -->
-    <section class="section container" id="journey" aria-labelledby="journey-title">
-      <div class="section__head section__head--center reveal">
-        <p class="eyebrow">Career journey</p>
-        <h2 class="section__title" id="journey-title">Leadership, wins &amp; milestones</h2>
-        <p class="section__sub">An evolving path of leading people and shipping projects.</p>
-      </div>
-      <div class="timeline" data-timeline>
-        <div class="timeline__rail" aria-hidden="true"><span class="timeline__fill"></span></div>
-        <ol class="timeline__list" data-journey></ol>
-      </div>
-    </section>
-
-    <!-- ============ AWARDS ============ -->
-    <section class="section container" id="awards" aria-labelledby="awards-title">
-      <div class="section__head reveal">
-        <p class="eyebrow">Recognition</p>
-        <h2 class="section__title" id="awards-title">Awards &amp; certificates</h2>
-      </div>
-      <div data-certs></div>
-      <div class="seminars reveal">
-        <h3 class="seminars__title">Seminars attended</h3>
-        <ul data-seminars></ul>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="contact container" id="contact" aria-labelledby="contact-title">
-      <div class="contact__card reveal">
-        <p class="eyebrow">Contact</p>
-        <h2 class="contact__title" id="contact-title">Let's build something <span class="grad-text">that works.</span></h2>
-        <p class="contact__sub">Open to internship opportunities, project collaborations and professional development in IT.</p>
-        <div class="contact__actions">
-          <a class="btn btn--solid btn--lg" data-email-link href="#">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
-            <span data-email-text></span>
-          </a>
-          <button class="btn btn--ghost btn--lg" type="button" data-copy-email>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-            Copy email
-          </button>
-        </div>
-        <ul class="socials socials--center" data-socials aria-label="Contact links"></ul>
-      </div>
-    </section>
   </main>
 
   <footer class="footer container">
     <p>© <span data-year></span> Aina Dayne D. Marfil · San Jose, Antique, Philippines</p>
-    <a href="#home" class="footer__top">Back to top ↑</a>
+    <a href="#top" class="footer__top">Back to top ↑</a>
   </footer>
 
-  <!-- project modal -->
-  <div class="modal" data-modal hidden>
-    <div class="modal__backdrop" data-close></div>
-    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
-      <button class="modal__close" type="button" aria-label="Close case study" data-close>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-      <div class="modal__content" data-modal-content></div>
-    </div>
-  </div>
-
-  <!-- certificate lightbox -->
-  <div class="lightbox" data-lightbox hidden>
-    <div class="modal__backdrop" data-close></div>
-    <figure class="lightbox__figure" role="dialog" aria-modal="true" aria-label="Certificate preview" tabindex="-1">
-      <button class="modal__close" type="button" aria-label="Close preview" data-close>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-      <button class="lb-nav lb-nav--prev" type="button" aria-label="Previous certificate" data-lb-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-      <img data-lb-img alt="" />
-      <button class="lb-nav lb-nav--next" type="button" aria-label="Next certificate" data-lb-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-      <figcaption data-lb-cap></figcaption>
-    </figure>
-  </div>
-
-  <div class="toast" role="status" aria-live="polite" data-toast></div>
-
   <script src="data/site.js"></script>
-  <script src="data/projects.js"></script>
   <script src="js/badge.js"></script>
   <script src="js/main.js"></script>
 </body>

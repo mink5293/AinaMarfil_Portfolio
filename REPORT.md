@@ -12,7 +12,14 @@ No build step, no npm, no frameworks. It's plain HTML, CSS and vanilla JS. The o
 ## File structure
 ```
 AINA_Portfolio/
-├── index.html            page shell and all sections
+├── index.html            Home: hero, ID badge, tools strip
+├── about.html            About me and quick facts
+├── skills.html           Skills & strengths
+├── projects.html         Projects grid, filters and case-study pop-up
+├── journey.html          Career timeline
+├── awards.html           Awards, certificates (lightbox) and seminars
+├── contact.html          Contact card with email and copy button
+├── vercel.json           clean URLs on Vercel (/about instead of /about.html)
 ├── css/style.css         every style, light and dark theme tokens at the top
 ├── js/main.js            renders the content, plus filters, modal, lightbox, timeline, theme
 ├── js/badge.js           the hanging ID badge physics (sway and drag-to-swing)
@@ -25,7 +32,8 @@ AINA_Portfolio/
 ```
 
 ## What was built
-- **Sticky nav:** an "AM" gradient chip with her name and school, section links, and a light/dark toggle that remembers the choice. It follows the device setting on the first visit. On phones and tablets (900px and narrower) the section links fold into a ☰ menu button that opens a dropdown; it closes on Esc, on a tap outside, or when you pick a section.
+- **Multi-page site:** Home, About, Skills, Projects, Journey, Awards and Contact are separate pages that share one header, footer, stylesheet and script. Each page has its own title and link-preview text, and `main.js` only builds the parts that exist on the current page.
+- **Sticky nav:** an "AM" gradient chip with her name and school (links Home), page links with the current page highlighted, and a light/dark toggle that remembers the choice across pages. It follows the device setting on the first visit. On phones and tablets (900px and narrower) the page links fold into a ☰ menu button that opens a dropdown; it closes on Esc, on a tap outside, or when you pick a page.
 - **Hero:** an "Open to internships" pill with a live dot, "Hi, I'm" with **Aina Dayne** in the gradient, her headline, an intro, two buttons and her contact icons.
 - **Signature: a hanging ID badge.** It has a lanyard strap and clip, plus a card with a gradient header, her photo, name, role, a details grid (Focus, Location, Leads, Status "Open to work"), a barcode and an ID. It sways gently on its own. You can **drag it to swing** with mouse or touch, and it springs back. The left and right arrow keys nudge it when it's focused.
 - **Skills marquee:** an endless strip of her 13 tools and languages that pauses on hover.
