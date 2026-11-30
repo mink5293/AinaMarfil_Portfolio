@@ -25,7 +25,7 @@ AINA_Portfolio/
 ```
 
 ## What was built
-- **Sticky nav:** an "AM" gradient chip with her name and school, section links, and a light/dark toggle that remembers the choice. It follows the device setting on the first visit.
+- **Sticky nav:** an "AM" gradient chip with her name and school, section links, and a light/dark toggle that remembers the choice. It follows the device setting on the first visit. On phones and tablets (900px and narrower) the section links fold into a ☰ menu button that opens a dropdown; it closes on Esc, on a tap outside, or when you pick a section.
 - **Hero:** an "Open to internships" pill with a live dot, "Hi, I'm" with **Aina Dayne** in the gradient, her headline, an intro, two buttons and her contact icons.
 - **Signature: a hanging ID badge.** It has a lanyard strap and clip, plus a card with a gradient header, her photo, name, role, a details grid (Focus, Location, Leads, Status "Open to work"), a barcode and an ID. It sways gently on its own. You can **drag it to swing** with mouse or touch, and it springs back. The left and right arrow keys nudge it when it's focused.
 - **Skills marquee:** an endless strip of her 13 tools and languages that pauses on hover.

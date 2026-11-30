@@ -53,6 +53,29 @@
     setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
   });
 
+  /* ---------- section menu (phones / tablets) ---------- */
+  var navBar = $(".nav"), menuBtn = $("[data-menu-toggle]"), menuLinks = $$("#nav-links a");
+  function setMenu(open, refocus) {
+    navBar.classList.toggle("is-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (open && menuLinks[0]) menuLinks[0].focus();
+    else if (!open && refocus) menuBtn.focus();
+  }
+  menuBtn.addEventListener("click", function () { setMenu(!navBar.classList.contains("is-open")); });
+  menuLinks.forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && navBar.classList.contains("is-open")) setMenu(false, true);
+  });
+  document.addEventListener("click", function (e) {
+    if (navBar.classList.contains("is-open") && !navBar.contains(e.target)) setMenu(false);
+  });
+  // close it if the screen grows past the breakpoint (e.g. tablet rotated)
+  var wide = window.matchMedia("(min-width: 901px)");
+  (wide.addEventListener ? wide.addEventListener.bind(wide, "change") : wide.addListener.bind(wide))(function () {
+    if (wide.matches) setMenu(false);
+  });
+
   /* ---------- hero + badge text ---------- */
   $("[data-intro-headline]").textContent = S.headline || "";
   $("[data-intro]").textContent = S.intro || "";
@@ -85,7 +108,10 @@
   });
 
   $("[data-email-link]").href = "mailto:" + (C.email || "");
-  $("[data-email-text]").textContent = C.email || "";
+  // allow a line break right after "@" so a narrow screen wraps as "name@ / domain", not mid-domain
+  var emailText = $("[data-email-text]"), email = C.email || "", at = email.indexOf("@");
+  emailText.textContent = at > 0 ? email.slice(0, at + 1) : email;
+  if (at > 0) { emailText.appendChild(document.createElement("wbr")); emailText.appendChild(document.createTextNode(email.slice(at + 1))); }
 
   /* ---------- marquee ---------- */
   var markColors = { PHP: "#777BB3", Python: "#3776AB", Java: "#E76F00", JavaScript: "#C9A800", HTML5: "#E34F26", CSS3: "#1572B6", Bootstrap: "#7952B3", "React.js": "#0EA5C6", MySQL: "#00758F", Figma: "#A259FF", Canva: "#00A3B4", "Microsoft Office": "#D83B01", "Google Workspace": "#1A73E8" };
