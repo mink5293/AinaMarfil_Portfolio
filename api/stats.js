@@ -15,14 +15,16 @@
 // prefixed with the site name, so this database can be shared with another site without mixing counts
 const KEYS = { visits: "ainamarfil:visits", likes: "ainamarfil:likes" };
 
-// find an env var by name, or by name with a custom prefix (e.g. STORAGE_KV_REST_API_URL)
-function env(names) {
-  for (const n of names) if (process.env[n]) return process.env[n];
-  const key = Object.keys(process.env).find((k) => names.some((n) => k.endsWith("_" + n)));
+// find the storage settings whatever prefix Vercel gave them when the database was connected:
+// the default names first, then any name ending the same way (STORAGE_REST_API_URL, MY_KV_REST_API_URL, ...)
+function env(exact, endings) {
+  for (const n of exact) if (process.env[n]) return process.env[n];
+  const key = Object.keys(process.env).sort().find((k) => endings.some((e) => k.endsWith(e)));
   return key ? process.env[key] : "";
 }
-const REDIS_URL = env(["KV_REST_API_URL", "UPSTASH_REDIS_REST_URL"]).replace(/\/+$/, "");
-const REDIS_TOKEN = env(["KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN"]);
+const REDIS_URL = env(["KV_REST_API_URL", "UPSTASH_REDIS_REST_URL"], ["_REST_API_URL", "_REDIS_REST_URL"]).replace(/\/+$/, "");
+// (the read-only token ends in _READ_ONLY_TOKEN, so it never matches these endings)
+const REDIS_TOKEN = env(["KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN"], ["_REST_API_TOKEN", "_REDIS_REST_TOKEN"]);
 
 // run several Redis commands in one request through Upstash's REST pipeline
 async function redis(commands) {
