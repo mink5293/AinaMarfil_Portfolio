@@ -122,6 +122,82 @@
     <div class="marquee" aria-label="Tools and languages">
       <div class="marquee__track" data-marquee></div>
     </div>
+
+    <!-- ============ HOME: previews of each page, each linking to the full page ============ -->
+    <section class="section container" aria-labelledby="home-about-title">
+      <div class="about">
+        <div class="about__head reveal">
+          <p class="eyebrow">About me</p>
+          <h2 class="section__title" id="home-about-title">I keep projects <span class="grad-text">on track</span>, and make sure they work.</h2>
+        </div>
+        <div class="about__body reveal">
+          <p data-about-teaser></p>
+          <a class="more-link" href="about.html">More about me
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <ul class="facts reveal" data-facts></ul>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="home-skills-title">
+      <div class="section__head reveal">
+        <p class="eyebrow">What I do</p>
+        <h2 class="section__title" id="home-skills-title">Skills &amp; strengths</h2>
+        <p class="section__sub">Project management and quality assurance first, backed by hands-on development, data and design.</p>
+      </div>
+      <div class="bento" data-skills-teaser></div>
+      <div class="section__foot reveal">
+        <a class="more-link" href="skills.html">See all skills
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="home-projects-title">
+      <div class="section__head reveal">
+        <p class="eyebrow">Selected work</p>
+        <h2 class="section__title" id="home-projects-title">Projects I've led &amp; built</h2>
+        <p class="section__sub">Three award-winning highlights from eight academic systems. Open one for the full case study.</p>
+      </div>
+      <div class="projects" data-featured></div>
+      <div class="section__foot reveal">
+        <a class="btn btn--solid" href="projects.html">View all 8 projects
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="home-journey-title">
+      <div class="section__head section__head--center reveal">
+        <p class="eyebrow">Career journey</p>
+        <h2 class="section__title" id="home-journey-title">Leadership &amp; wins</h2>
+        <p class="section__sub">The latest milestones from leading people and shipping projects.</p>
+      </div>
+      <div class="milestones" data-milestones></div>
+      <div class="section__foot reveal">
+        <a class="more-link" href="journey.html">See the full journey
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="more-link" href="awards.html">Awards &amp; certificates
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="contact container" aria-labelledby="home-contact-title">
+      <div class="contact__card reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 class="contact__title" id="home-contact-title">Let's build something <span class="grad-text">that works.</span></h2>
+        <p class="contact__sub">Open to internship opportunities, project collaborations and professional development in IT.</p>
+        <div class="contact__actions">
+          <a class="btn btn--solid btn--lg" href="contact.html">Get in touch
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="about.html">More about me</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer container">
@@ -130,6 +206,7 @@
   </footer>
 
   <script src="data/site.js"></script>
+  <script src="data/projects.js"></script>
   <script src="js/badge.js"></script>
   <script src="js/main.js"></script>
 </body>

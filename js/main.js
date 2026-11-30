@@ -143,25 +143,30 @@
     track.innerHTML = '<div style="display:flex;gap:14px">' + chips + '</div><div style="display:flex;gap:14px" aria-hidden="true">' + chips + "</div>";
   }
 
-  /* ---------- about ---------- */
-  if ($("[data-about]")) { // about page
+  /* ---------- about (about page: all paragraphs; home: the first one) ---------- */
+  if ($("[data-about]")) {
     $("[data-about]").innerHTML = (S.about || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+  }
+  if ($("[data-about-teaser]")) $("[data-about-teaser]").textContent = (S.about || [])[0] || "";
+  if ($("[data-facts]")) {
     $("[data-facts]").innerHTML = (S.facts || []).map(function (f) {
       return "<li><span>" + esc(f.label) + "</span><strong>" + esc(f.value) + "</strong></li>";
     }).join("");
   }
 
-  /* ---------- skills ---------- */
-  if ($("[data-skills]")) { // skills page
-    $("[data-skills]").innerHTML = (S.skills || []).map(function (s) {
-      return '<article class="skill reveal' + (s.big ? " skill--big" : "") + '">' +
-        '<span class="skill__icon">' + (ICON[s.icon] || "") + "</span>" +
-        "<h2>" + esc(s.title) + "</h2>" +
-        (s.blurb ? '<p class="skill__blurb">' + esc(s.blurb) + "</p>" : "") +
-        '<ul class="tags">' + s.items.map(function (i) { return '<li class="tag">' + esc(i) + "</li>"; }).join("") + "</ul>" +
-        "</article>";
-    }).join("");
+  /* ---------- skills (skills page: everything; home: top 3 skills per area) ---------- */
+  function skillCard(s, heading, limit) {
+    var items = limit ? s.items.slice(0, limit) : s.items;
+    var more = limit && s.items.length > limit ? '<li class="tag tag--more">+' + (s.items.length - limit) + " more</li>" : "";
+    return '<article class="skill reveal' + (s.big ? " skill--big" : "") + '">' +
+      '<span class="skill__icon">' + (ICON[s.icon] || "") + "</span>" +
+      "<" + heading + ">" + esc(s.title) + "</" + heading + ">" +
+      (s.blurb ? '<p class="skill__blurb">' + esc(s.blurb) + "</p>" : "") +
+      '<ul class="tags">' + items.map(function (i) { return '<li class="tag">' + esc(i) + "</li>"; }).join("") + more + "</ul>" +
+      "</article>";
   }
+  if ($("[data-skills]")) $("[data-skills]").innerHTML = (S.skills || []).map(function (s) { return skillCard(s, "h2"); }).join("");
+  if ($("[data-skills-teaser]")) $("[data-skills-teaser]").innerHTML = (S.skills || []).map(function (s) { return skillCard(s, "h3", 3); }).join("");
 
   /* ---------- projects ---------- */
   function isTall(img) { return img.h > img.w * 1.15; }
@@ -189,20 +194,32 @@
     return '<div class="card__media"><img src="' + esc(cover.src) + '" width="' + cover.w + '" height="' + cover.h + '" alt="" loading="lazy" decoding="async"></div>';
   }
 
+  // one project card; on the projects page it's a button that opens the case study,
+  // on the home page it's a link to that case study on the projects page
+  function projectCard(p, i, asLink) {
+    var inner = cardMedia(p) +
+      (p.ribbon ? '<span class="ribbon">' + ICON.award + esc(p.ribbon) + "</span>" : "") +
+      (p.stat ? '<span class="stat"><strong>' + esc(p.stat.value) + "</strong><span>" + esc(p.stat.label) + "</span></span>" : "") +
+      '<span class="card__body"><span class="card__text">' +
+      '<span class="card__meta"><span class="card__role">' + esc(p.role) + "</span>" + p.cats.map(function (c) { return '<span class="card__cat">' + esc(c) + "</span>"; }).join("") + "</span>" +
+      '<span class="card__title">' + esc(p.title) + "</span>" +
+      '<span class="card__short">' + esc(p.short) + "</span>" +
+      '</span><span class="card__arrow" aria-hidden="true">' + ICON.arrow + "</span></span>";
+    var cls = "card reveal" + (p.featured ? " card--featured" : "");
+    return asLink
+      ? '<a class="' + cls + '" href="projects.html#' + esc(p.slug) + '" aria-label="Case study: ' + esc(p.title) + '">' + inner + "</a>"
+      : '<button type="button" class="' + cls + '" data-index="' + i + '" data-cats="' + esc(p.cats.join(",")) + '" aria-haspopup="dialog" aria-label="Open case study: ' + esc(p.title) + '">' + inner + "</button>";
+  }
+
+  // home: the featured project plus the award-winning ones (max three)
+  if ($("[data-featured]")) {
+    $("[data-featured]").innerHTML = P.filter(function (p) { return p.featured || p.ribbon; }).slice(0, 3)
+      .map(function (p) { return projectCard(p, P.indexOf(p), true); }).join("");
+  }
+
   var projWrap = $("[data-projects]");
   if (projWrap) { // projects page
-    projWrap.innerHTML = P.map(function (p, i) {
-      return '<button type="button" class="card reveal' + (p.featured ? " card--featured" : "") + '" data-index="' + i + '" data-cats="' + esc(p.cats.join(",")) + '" aria-haspopup="dialog" aria-label="Open case study: ' + esc(p.title) + '">' +
-        cardMedia(p) +
-        (p.ribbon ? '<span class="ribbon">' + ICON.award + esc(p.ribbon) + "</span>" : "") +
-        (p.stat ? '<span class="stat"><strong>' + esc(p.stat.value) + "</strong><span>" + esc(p.stat.label) + "</span></span>" : "") +
-        '<span class="card__body"><span class="card__text">' +
-        '<span class="card__meta"><span class="card__role">' + esc(p.role) + "</span>" + p.cats.map(function (c) { return '<span class="card__cat">' + esc(c) + "</span>"; }).join("") + "</span>" +
-        '<span class="card__title">' + esc(p.title) + "</span>" +
-        '<span class="card__short">' + esc(p.short) + "</span>" +
-        '</span><span class="card__arrow" aria-hidden="true">' + ICON.arrow + "</span></span>" +
-        "</button>";
-    }).join("");
+    projWrap.innerHTML = P.map(function (p, i) { return projectCard(p, i, false); }).join("");
 
     /* filters */
     var cats = ["All"];
@@ -297,12 +314,15 @@
       document.body.style.overflow = "hidden";
       dialog.scrollTop = 0;
       $(".modal__close", modal).focus();
+      // give the open case study its own address (projects#slug) so it can be shared
+      if (history.replaceState) history.replaceState(null, "", "#" + p.slug);
     }
 
     function closeModal() {
       modal.hidden = true;
       document.body.style.overflow = "";
       gProject = null;
+      if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
       if (lastFocus) lastFocus.focus();
     }
 
@@ -333,17 +353,34 @@
         if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1);
       });
     })();
+
+    // arriving from a link like projects#soilio (e.g. the home page cards): open that case study,
+    // with focus parked on its card so closing it lands there
+    var fromHash = decodeURIComponent(location.hash.slice(1));
+    for (var k = 0; k < P.length; k++) {
+      if (P[k].slug === fromHash) {
+        var hashCard = $('.card[data-index="' + k + '"]', projWrap);
+        if (hashCard) hashCard.focus({ preventScroll: true });
+        openProject(k);
+        break;
+      }
+    }
   }
 
-  /* ---------- journey ---------- */
+  /* ---------- journey (journey page: full timeline; home: latest three milestones) ---------- */
+  function milestoneCard(j, heading) {
+    return '<article class="tl__card reveal">' +
+      '<div class="tl__top"><span class="tl__when">' + esc(j.when) + '</span><span class="tl__tag">' + esc(j.tag) + "</span></div>" +
+      "<" + heading + ' class="tl__title">' + esc(j.title) + "</" + heading + ">" +
+      '<p class="tl__org">' + esc(j.org) + "</p>" +
+      '<p class="tl__text">' + esc(j.text) + "</p></article>";
+  }
+  if ($("[data-milestones]")) $("[data-milestones]").innerHTML = (S.journey || []).slice(0, 3).map(function (j) { return milestoneCard(j, "h3"); }).join("");
+
   var updateTimeline = function () {};
   if ($("[data-journey]")) { // journey page
     $("[data-journey]").innerHTML = (S.journey || []).map(function (j) {
-      return '<li class="tl"><span class="tl__dot" aria-hidden="true"></span><article class="tl__card reveal">' +
-        '<div class="tl__top"><span class="tl__when">' + esc(j.when) + '</span><span class="tl__tag">' + esc(j.tag) + "</span></div>" +
-        '<h2 class="tl__title">' + esc(j.title) + "</h2>" +
-        '<p class="tl__org">' + esc(j.org) + "</p>" +
-        '<p class="tl__text">' + esc(j.text) + "</p></article></li>";
+      return '<li class="tl"><span class="tl__dot" aria-hidden="true"></span>' + milestoneCard(j, "h2") + "</li>";
     }).join("");
 
     var timeline = $("[data-timeline]");
