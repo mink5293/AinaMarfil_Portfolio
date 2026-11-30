@@ -53,7 +53,7 @@ AINA_Portfolio/
 - Fade-up scroll reveals with a small stagger.
 
 ## Design decisions
-- **Direction:** original design, inspired by a bright, airy "animated developer portfolio" reel. It is intentionally the opposite of Miah's dark site with the glowing doors: light, soft, a dotted grid and pastel glows.
+- **Direction:** original design, inspired by a bright, airy "animated developer portfolio" reel. It is intentionally the opposite of Miah's dark site with the glowing doors: light and soft, with pastel glows.
 - **Palette (light):**
   - background #F7F9FF, surface #FFFFFF, ink #0F172A, muted text #475569
   - signature gradient **#4F46E5 → #2563EB → #0284C7** (indigo → blue → sky)
